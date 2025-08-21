@@ -4,70 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Attendance</title>
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
 </head>
-<body>
-  <nav class="navbar navbar-light bg-light px-3">
-    <a class="navbar-brand" href="Attendance.html"><img src="https://tse4.mm.bing.net/th/id/OIP.h2Fx6PcbTWIV84qY40qQUgAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo" width="40">
-   
+<body style="background-color: #f8f9fa;">
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-light px-3 shadow-sm">
+    <a class="navbar-brand fw-bold" href="Attendance.html">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.h2Fx6PcbTWIV84qY40qQUgAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo" width="30" height="30" class="d-inline-block align-text-top me-2">
       Group 7
     </a>
-    <ul class="nav">
-      <li class="nav-item"><a class="nav-link active" href="student.html">Students</a></li>
-      <li class="nav-item"><a class="nav-link" href="Attendance.html">Attendance</a></li>
-      <li class="nav-item"><a class="nav-link" href="form.html">Form</a></li>
-    </ul>
-    <form class="d-flex ms-auto" role="search">
-      <input
-        class="form-control me-2"
-        type="search"
-        placeholder="Search"
-        aria-label="Search"
-      />
-      <button class="btn btn-outline-success" type="submit">Search</button>
-    </form>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="student.html">Students</a></li>
+        <li class="nav-item"><a class="nav-link" href="Attendance.html">Attendance</a></li>
+        <li class="nav-item"><a class="nav-link" href="form.html">Form</a></li>
+      </ul>
+      <form class="d-flex" role="search" onsubmit="searchStudent(event)">
+        <input class="form-control me-2" type="search" placeholder="Search" id="searchInput" />
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+    </div>
   </nav>
 
   <div class="container my-4">
-    
+
+    <!-- Students Section -->
     <h4 class="text-primary mb-3">
-      Students
-      <span class="badge bg-primary">3</span>
+      Students <span class="badge bg-primary">3</span>
     </h4>
     <div class="row g-3">
-      
+      <!-- Student Cards -->
       <div class="col-sm-4">
-        <div class="card">
-          <svg
-            class="bd-placeholder-img card-img-top bg-secondary"
-            width="100%"
-            height="180"
-            xmlns="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png"
-            role="img"
-            aria-label="Placeholder"
-            preserveAspectRatio="xMidYMid slice"
-            focusable="false"
-          >
-            <title>Placeholder</title>
-            <rect width="100%" height="100%" fill="#ced4da"></rect>
-            <circle cx="50%" cy="40%" r="30" fill="#6c757d"></circle>
-            <rect x="35%" y="65%" width="30%" height="20%" fill="#6c757d"></rect>
-          </svg>
+        <div class="card border-primary">
+          <img src="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png" class="card-img-top bg-secondary" style="height:180px; object-fit:contain;" alt="Profile">
           <div class="card-body">
             <h6 class="card-title mb-0">John Doe</h6>
             <small class="text-muted">STUD101001</small>
-            <div class="dropdown mt-2">
-              <button
-                class="btn btn-primary btn-sm dropdown-toggle"
-                type="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                Action
-              </button>
+            <div class="dropdown mt-2 d-flex flex-row-reverse">
+              <button class="btn btn-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
               <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="#">Edit</a></li>
                 <li><a class="dropdown-item" href="#">Delete</a></li>
@@ -78,34 +52,13 @@
       </div>
 
       <div class="col-sm-4">
-        <div class="card">
-          <svg
-            class="bd-placeholder-img card-img-top bg-secondary"
-            width="100%"
-            height="180"
-            xmlns="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png"
-            role="img"
-            aria-label="Placeholder"
-            preserveAspectRatio="xMidYMid slice"
-            focusable="false"
-          >
-            <title>Placeholder</title>
-            <rect width="100%" height="100%" fill="#ced4da"></rect>
-            <circle cx="50%" cy="40%" r="30" fill="#6c757d"></circle>
-            <rect x="35%" y="65%" width="30%" height="20%" fill="#6c757d"></rect>
-          </svg>
+        <div class="card border-primary">
+          <img src="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png" class="card-img-top bg-secondary" style="height:180px; object-fit:contain;" alt="Profile">
           <div class="card-body">
             <h6 class="card-title mb-0">Jane Smith</h6>
-            <small class="text-muted">STU2025002</small>
-            <div class="dropdown mt-2">
-              <button
-                class="btn btn-primary btn-sm dropdown-toggle"
-                type="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                Action
-              </button>
+            <small class="text-muted">STUD2025002</small>
+            <div class="dropdown mt-2 d-flex flex-row-reverse">
+              <button class="btn btn-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
               <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="#">Edit</a></li>
                 <li><a class="dropdown-item" href="#">Delete</a></li>
@@ -116,34 +69,13 @@
       </div>
 
       <div class="col-sm-4">
-        <div class="card">
-          <svg
-            class="bd-placeholder-img card-img-top bg-secondary"
-            width="100%"
-            height="180"
-            xmlns="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png"
-            role="img"
-            aria-label="Placeholder"
-            preserveAspectRatio="xMidYMid slice"
-            focusable="false"
-          >
-            <title>Placeholder</title>
-            <rect width="100%" height="100%" fill="#ced4da"></rect>
-            <circle cx="50%" cy="40%" r="30" fill="#6c757d"></circle>
-            <rect x="35%" y="65%" width="30%" height="20%" fill="#6c757d"></rect>
-          </svg>
+        <div class="card border-primary">
+          <img src="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png" class="card-img-top bg-secondary" style="height:180px; object-fit:contain;" alt="Profile">
           <div class="card-body">
             <h6 class="card-title mb-0">Michael Brown</h6>
-            <small class="text-muted">STU2025003</small>
-            <div class="dropdown mt-2">
-              <button
-                class="btn btn-primary btn-sm dropdown-toggle"
-                type="button"
-                data-bs-toggle="dropdown"
-                aria-expanded="false"
-              >
-                Action
-              </button>
+            <small class="text-muted">STUD2025003</small>
+            <div class="dropdown mt-2 d-flex flex-row-reverse">
+              <button class="btn btn-primary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
               <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="#">Edit</a></li>
                 <li><a class="dropdown-item" href="#">Delete</a></li>
@@ -154,169 +86,151 @@
       </div>
     </div>
 
-    
+    <!-- Present Section -->
     <h4 class="text-success mt-5 mb-3">
-      Present
-      <span class="badge bg-success">3</span>
+      Present <span class="badge bg-success">3</span>
     </h4>
     <div class="row g-3">
-      
+      <!-- Present Cards -->
       <div class="col-sm-4">
-        <div class="card">
-          <svg
-            class="bd-placeholder-img card-img-top bg-secondary"
-            width="100%"
-            height="180"
-            xmlns="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png"
-            role="img"
-            aria-label="Placeholder"
-            preserveAspectRatio="xMidYMid slice"
-            focusable="false"
-          >
-            <title>Placeholder</title>
-            <rect width="100%" height="100%" fill="#ced4da"></rect>
-            <circle cx="50%" cy="40%" r="30" fill="#6c757d"></circle>
-            <rect x="35%" y="65%" width="30%" height="20%" fill="#6c757d"></rect>
-          </svg>
+        <div class="card border-success">
+          <img src="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png" class="card-img-top bg-secondary" style="height:180px; object-fit:contain;" alt="Profile">
           <div class="card-body">
             <h6 class="card-title mb-0">Chris Johnson</h6>
             <small class="text-muted">STU2025005</small>
+            <div class="dropdown mt-2 d-flex flex-row-reverse">
+              <button class="btn btn-success btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Edit</a></li>
+                <li><a class="dropdown-item" href="#">Delete</a></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="col-sm-4">
-        <div class="card">
-          <svg
-            class="bd-placeholder-img card-img-top bg-secondary"
-            width="100%"
-            height="180"
-            xmlns="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png"
-            role="img"
-            aria-label="Placeholder"
-            preserveAspectRatio="xMidYMid slice"
-            focusable="false"
-          >
-            <title>Placeholder</title>
-            <rect width="100%" height="100%" fill="#ced4da"></rect>
-            <circle cx="50%" cy="40%" r="30" fill="#6c757d"></circle>
-            <rect x="35%" y="65%" width="30%" height="20%" fill="#6c757d"></rect>
-          </svg>
+        <div class="card border-success">
+          <img src="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png" class="card-img-top bg-secondary" style="height:180px; object-fit:contain;" alt="Profile">
           <div class="card-body">
             <h6 class="card-title mb-0">David Clark</h6>
             <small class="text-muted">STU2025007</small>
+            <div class="dropdown mt-2 d-flex flex-row-reverse">
+              <button class="btn btn-success btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Edit</a></li>
+                <li><a class="dropdown-item" href="#">Delete</a></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="col-sm-4">
-        <div class="card">
-          <svg
-            class="bd-placeholder-img card-img-top bg-secondary"
-            width="100%"
-            height="180"
-            xmlns="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png"
-            role="img"
-            aria-label="Placeholder"
-            preserveAspectRatio="xMidYMid slice"
-            focusable="false"
-          >
-            <title>Placeholder</title>
-            <rect width="100%" height="100%" fill="#ced4da"></rect>
-            <circle cx="50%" cy="40%" r="30" fill="#6c757d"></circle>
-            <rect x="35%" y="65%" width="30%" height="20%" fill="#6c757d"></rect>
-          </svg>
+        <div class="card border-success">
+          <img src="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png" class="card-img-top bg-secondary" style="height:180px; object-fit:contain;" alt="Profile">
           <div class="card-body">
             <h6 class="card-title mb-0">Ryan Martinez</h6>
-            <small class="text-muted">STU2025009</small>
+            <small class="text-muted">STUD2025009</small>
+            <div class="dropdown mt-2 d-flex flex-row-reverse">
+              <button class="btn btn-success btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Edit</a></li>
+                <li><a class="dropdown-item" href="#">Delete</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Absent Section -->
+    <h4 class="text-danger mt-5 mb-3">
+      Absent <span class="badge bg-danger">4</span>
+    </h4>
+    <div class="row g-3">
+      <!-- Absent Cards -->
+      <div class="col-sm-4">
+        <div class="card border-danger">
+          <img src="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png" class="card-img-top bg-secondary" style="height:180px; object-fit:contain;" alt="Profile">
+          <div class="card-body">
+            <h6 class="card-title mb-0">Emily Davis</h6>
+            <small class="text-muted">STU2025004</small>
+            <div class="dropdown mt-2 d-flex flex-row-reverse">
+              <button class="btn btn-danger btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Edit</a></li>
+                <li><a class="dropdown-item" href="#">Delete</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-4">
+        <div class="card border-danger">
+          <img src="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png" class="card-img-top bg-secondary" style="height:180px; object-fit:contain;" alt="Profile">
+          <div class="card-body">
+            <h6 class="card-title mb-0">Sarah Lee</h6>
+            <small class="text-muted">STU2025006</small>
+            <div class="dropdown mt-2 d-flex flex-row-reverse">
+              <button class="btn btn-danger btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Edit</a></li>
+                <li><a class="dropdown-item" href="#">Delete</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-4">
+        <div class="card border-danger">
+          <img src="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png" class="card-img-top bg-secondary" style="height:180px; object-fit:contain;" alt="Profile">
+          <div class="card-body">
+            <h6 class="card-title mb-0">Laura Wilson</h6>
+            <small class="text-muted">STU2025008</small>
+            <div class="dropdown mt-2 d-flex flex-row-reverse">
+              <button class="btn btn-danger btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Edit</a></li>
+                <li><a class="dropdown-item" href="#">Delete</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-4">
+        <div class="card border-danger">
+          <img src="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png" class="card-img-top bg-secondary" style="height:180px; object-fit:contain;" alt="Profile">
+          <div class="card-body">
+            <h6 class="card-title mb-0">Alice Taylor</h6>
+            <small class="text-muted">STU2025010</small>
+            <div class="dropdown mt-2 d-flex flex-row-reverse">
+              <button class="btn btn-danger btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">Action</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Edit</a></li>
+                <li><a class="dropdown-item" href="#">Delete</a></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-    <h4 class="text-success mt-5 mb-3">
-       Absent
-        <span class="badge bg-success">3</span>
-      </h4>
-      <div class="row g-3">
-      
-       <div class="col-sm-4">
-          <div class="card">
-            <svg
-              class="bd-placeholder-img card-img-top bg-secondary"
-              width="100%"
-              height="180"
-              xmlns="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png"
-             role="img"
-             aria-label="Placeholder"
-              preserveAspectRatio="xMidYMid slice"
-              focusable="false"
-           >
-              <title>Placeholder</title>
-             <rect width="100%" height="100%" fill="#ced4da"></rect>
-              <circle cx="50%" cy="40%" r="30" fill="#6c757d"></circle>
-              <rect x="35%" y="65%" width="30%" height="20%" fill="#6c757d"></rect>
-            </svg>
-            <div class="card-body">
-              <h6 class="card-title mb-0">Emily Davis</h6>
-              <small class="text-muted">STU2025004</small>
-            </div>
-          </div>
-        </div>
-
-       <div class="col-sm-4">
-          <div class="card">
-            <svg
-              class="bd-placeholder-img card-img-top bg-secondary"
-              width="100%"
-              height="180"
-              xmlns="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png"
-              role="img"
-              aria-label="Placeholder"
-              preserveAspectRatio="xMidYMid slice"
-              focusable="false"
-            >
-              <title>Placeholder</title>
-              <rect width="100%" height="100%" fill="#ced4da"></rect>
-              <circle cx="50%" cy="40%" r="30" fill="#6c757d"></circle>
-              <rect x="35%" y="65%" width="30%" height="20%" fill="#6c757d"></rect>
-            </svg>
-            <div class="card-body">
-              <h6 class="card-title mb-0">Sarah Lee</h6>
-              <small class="text-muted">STU2025006</small>
-            </div>
-          </div>
-        </div>
-
-       <div class="col-sm-4">
-          <div class="card">
-            <svg
-              class="bd-placeholder-img card-img-top bg-secondary"
-              width="100%"
-              height="180"
-              xmlns="https://icons.veryicon.com/png/o/miscellaneous/material_icons_for_project/profile-41.png"
-              role="img"
-              aria-label="Placeholder"
-              preserveAspectRatio="xMidYMid slice"
-              focusable="false"
-            >
-              <title>Placeholder</title>
-              <rect width="100%" height="100%" fill="#ced4da"></rect>
-              <circle cx="50%" cy="40%" r="30" fill="#6c757d"></circle>
-              <rect x="35%" y="65%" width="30%" height="20%" fill="#6c757d"></rect>
-           </svg>
-            <div class="card-body">
-              <h6 class="card-title mb-0">Laura Wilson</h6>
-              <small class="text-muted">STU2025008</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-  ></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script>
+    function searchStudent(event) {
+      event.preventDefault();
+      const input = document.getElementById("searchInput").value.trim();
+      if (input) {
+        alert("Searching for: " + input);
+      } else {
+        alert("Please enter a name or student ID to search.");
+      }
+    }
+  </script>
 </body>
 </html>
